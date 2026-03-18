@@ -1,0 +1,151 @@
+{% extends "layout.html" %}
+{% block title %}Home Page{% endblock %}
+{% block content %}
+
+<div class="container-fluid p-0 position-relative" style="height: 80vh">
+  <div>
+    <div class="w-100 h-100 position-relative" style="z-index: 10">
+
+      <div id="carouselExample" class="carousel slide">
+        <div class="carousel-inner">
+
+          <div class="carousel-item active">
+            <img
+              src="https://www.paudhewale.com/s/660a356584d1ac2391ae69de/69ae7c661ff1ff42c8990ee4/orchidsdeskbanner-1920x700.png"
+              class="img-fluid d-block w-100"
+              alt="Orchids Banner"
+            />
+          </div>
+
+          <div class="carousel-item">
+            <img
+              src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1920&h=700&fit=crop"
+              class="img-fluid d-block w-100"
+              alt="Nursery Banner"
+            />
+          </div>
+
+          <div class="carousel-item">
+            <img
+              src="https://images.unsplash.com/photo-1459156212016-c812468e2115?w=1920&h=700&fit=crop"
+              class="img-fluid d-block w-100"
+              alt="Plants Banner"
+            />
+          </div>
+
+        </div>
+
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#carouselExample"
+          data-bs-slide="prev"
+        >
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#carouselExample"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Cards Row 1 -->
+  <div
+    class="container-fluid py-4 px-5 p-2"
+    style="position: relative; top: -100px; z-index: 100;"
+  >
+    <div class="row">
+      {% for cardItem in product_cards %}
+      <div class="col-3 px-2">
+        <div class="card p-2 rounded-0 bg-light text-black">
+          <div>{{ cardItem.title }}</div>
+          <div class="row mt-4">
+            {% for productImg in cardItem.images %}
+            <div class="col-6 mb-2">
+              <div class="card bg-light border-0">
+                <img src="{{ productImg.img }}" alt="{{ productImg.name }}" class="img-fluid">
+                <p class="bg-light text-black">{{ productImg.name }}</p>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          <a href="{% url cardItem.url %}" class="text-primary text-decoration-none">
+            {{ cardItem.cta }}
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Product Cards Row 2 -->
+  <div
+    class="container-fluid py-4 px-5 p-2"
+    style="position: relative; top: -100px; z-index: 100;"
+  >
+    <div class="row mb-3">
+      {% for cardItem in product_cards1 %}
+      <div class="col-3 px-2">
+        <div class="card p-2 rounded-0 bg-light text-black">
+          <div>{{ cardItem.title }}</div>
+          <div class="row mt-4">
+            {% for productImg in cardItem.images %}
+            <div class="col-6 mb-2">
+              <div class="card bg-light border-0">
+                <img src="{{ productImg.img }}" alt="{{ productImg.name }}" class="img-fluid">
+                <p class="bg-light text-black">{{ productImg.name }}</p>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          <a href="{% url 'moneypshop' %}" class="text-primary text-decoration-none">
+            {{ cardItem.cta }}
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Product Cards Row 3 -->
+  <div
+    class="container-fluid py-4 px-5 p-2"
+    style="position: relative; top: -100px; z-index: 100;"
+  >
+    <div class="row mb-3">
+      {% for cardItem in product_cards2 %}
+      <div class="col-4 px-2">
+        <div class="card p-1 rounded-0 bg-light text-black">
+          <div>{{ cardItem.title }}</div>
+          <div class="row mt-4">
+            {% for productImg in cardItem.images %}
+            <div class="col-6 mb-2">
+              <div class="card bg-light border-0">
+                <img src="{{ productImg.img }}" alt="{{ productImg.name }}" class="img-fluid">
+                <p class="bg-light text-black">{{ productImg.name }}</p>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          <a href="{% url 'moneypshop' %}" class="text-primary text-decoration-none">
+            {{ cardItem.cta }}
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

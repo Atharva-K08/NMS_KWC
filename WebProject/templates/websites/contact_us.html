@@ -1,0 +1,179 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.contact-section{
+padding:60px 0;
+font-family:Georgia;
+}
+
+.contact-card{
+background:var(--bs-body-bg);
+border:1px solid var(--bs-border-color);
+border-radius:12px;
+box-shadow:0 4px 20px rgba(0,0,0,0.15);
+padding:30px;
+height:100%;
+}
+
+.contact-title{
+font-weight:600;
+margin-bottom:30px;
+}
+
+.contact-info p{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:12px;
+font-size:16px;
+}
+
+.form-control{
+padding:10px;
+border-radius:6px;
+}
+
+.submit-btn{
+width:100%;
+padding:10px;
+font-size:16px;
+font-weight:500;
+}
+
+@media(max-width:768px){
+
+.contact-section{
+padding:40px 15px;
+}
+
+}
+
+</style>
+
+
+
+<div class="contact-section">
+
+<div class="container">
+
+<h2 class="text-center contact-title">Get in Touch</h2>
+
+<div class="row g-4">
+
+
+
+<!-- CONTACT DETAILS -->
+
+<div class="col-md-5">
+
+<div class="contact-card">
+
+<h4 class="text-center mb-4">Visit Our Nursery</h4>
+
+<h5 class="text-center mb-4">Plant-Hub Nursery</h5>
+
+<div class="contact-info">
+
+<p>
+<i class="fa-solid fa-location-dot text-danger"></i>
+Sangli, Maharashtra, India
+</p>
+
+<p>
+<i class="fa-solid fa-phone text-success"></i>
++91 9876543210
+</p>
+
+<p>
+<i class="fa-solid fa-envelope text-primary"></i>
+planthub54@gmail.com
+</p>
+
+<p>
+<i class="fa-solid fa-clock text-warning"></i>
+Mon-Sat (Available 24/7)
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- CONTACT FORM -->
+
+<div class="col-md-7">
+
+<div class="contact-card">
+
+<h4 class="text-center mb-4">Send Us an Enquiry</h4>
+
+<form>
+
+<div class="row mb-3">
+
+<div class="col-md-6">
+<input type="text" class="form-control" placeholder="Your Name">
+</div>
+
+<div class="col-md-6">
+<input type="email" class="form-control" placeholder="Your Email">
+</div>
+
+</div>
+
+
+
+<div class="row mb-3">
+
+<div class="col-md-6">
+<input type="text" class="form-control" placeholder="Phone / WhatsApp Number">
+</div>
+
+<div class="col-md-6">
+<input type="text" class="form-control" placeholder="Country">
+</div>
+
+</div>
+
+
+
+<div class="mb-3">
+
+<label class="form-label">Message</label>
+
+<textarea class="form-control" rows="4"></textarea>
+
+</div>
+
+
+
+<button type="submit"
+class="btn btn-success submit-btn"
+onclick="alert('Your enquiry has been submitted successfully!')">
+
+Submit Enquiry
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
